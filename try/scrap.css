@@ -1,0 +1,54 @@
+/* The scrapbook, made of real layers: torn card stock, kraft, scalloped sheets, tickets, stamps and a label maker. Every rule here is for the scrapbook only. */
+body:not(.glow){--card:url(pic/p-cream.webp);--kraft:url(pic/p-kraft.webp);--scal:url(pic/p-white.webp);--yel:url(pic/p-yellow.webp);--grid:color-mix(in oklab,var(--t0) 42%,#0000);--rule:#8fb0cf66}
+body.eve:not(.glow){--card:url(pic/p-night.webp);--kraft:url(pic/p-nightk.webp);--scal:url(pic/p-nightk.webp);--yel:url(pic/p-nightk.webp);--tint:url(pic/p-nightk.webp)!important;--grid:#ffffff14;--rule:#ffffff18}
+body:not(.glow) :is(.sheet,.bare,.tl,.ti,.ov-in,.hbs){border:1px solid transparent;border-image:var(--card) 110 fill/55px/22px stretch;position:relative;isolation:isolate}
+body:not(.glow) .ov-in:not(.tourc){position:relative}body:not(.glow) .tourc{position:absolute}body:not(.glow) .empty:not(.sheet *):not(.bare *){border-image:var(--card) 110 fill/55px/22px stretch}
+body:not(.glow) .ti{border-image-width:44px;border-image-outset:17px;padding:7px 24px 8px 22px}
+/* which paper is which */
+body:not(.glow) .tl{border-image-source:var(--kraft)}body:not(.glow) .hbs{border-image-source:var(--scal)}
+body:not(.glow) :is(.side,.col>.bare:first-child,.three>:nth-child(2),.rem3>:nth-child(2)){border-image-source:var(--tint)}body:not(.glow) :is(.rem3>:first-child,.v-week .side,.mec){border-image-source:var(--yel)}
+/* printed lines, under the words */
+body:not(.glow) :is(.day,.v-habits .sheet,.charts,.v-water .bare .chart,.v-move .chart):before{content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none}
+body:not(.glow) :is(.v-habits .sheet,.charts):before{background:linear-gradient(var(--grid) 1px,#0000 1px) 0 0/100% 22px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 0 0/22px 100%;opacity:.55}
+/* today's page comes out of a ring binder */
+body:not(.glow) .day{padding-left:50px}body:not(.glow) .day:before{background:radial-gradient(circle at 50% 50%,#6b4a4a55 0 5.5px,#fff8 6px 7px,#0000 7.5px) 6px 0/20px 46px repeat-y,linear-gradient(90deg,#0000 32px,#e2848c88 32px 33.5px,#0000 0)}
+body:not(.glow) .hbs{height:clamp(84px,12.6vh,104px);padding-top:8px}
+body:not(.glow) .lay.l1,body:not(.glow) .l2:before,body:not(.glow) .l3:before{box-shadow:0 1px 3px #5a3b2a44}
+/* the side menu is a row of divider tabs */
+@media(min-width:900px){body:not(.glow) #rail{padding-left:0;gap:clamp(2px,.55vh,7px)}body:not(.glow) #rail button{--k:#f0d9a6;background:linear-gradient(90deg,#0000000f,#0000 14%),color-mix(in oklab,var(--k) 74%,#fffaf0);border-radius:0 13px 13px 0;margin-right:9px;box-shadow:0 2px 4px -2px #4a2b2b77,inset 0 1px 0 #ffffff88;transition:margin .22s cubic-bezier(.3,1.2,.5,1);border:0}
+body:not(.glow) #rail button:nth-child(2){--k:#e7b9b4}body:not(.glow) #rail button:nth-child(3){--k:#c9c1e2}body:not(.glow) #rail button:nth-child(4){--k:#b5d0df}body:not(.glow) #rail button:nth-child(5){--k:#f0cf9a}body:not(.glow) #rail button:nth-child(6){--k:#edc3cd}body:not(.glow) #rail button:nth-child(7){--k:#c5d3a4}body:not(.glow) #rail button:nth-child(8){--k:#d6bfa3}body:not(.glow) #rail button:nth-child(9){--k:#cfcbd6}
+body:not(.glow) #rail button:hover{margin-right:3px;background:linear-gradient(90deg,#0000000f,#0000 14%),color-mix(in oklab,var(--k) 88%,#fffaf0)}body:not(.glow) #rail [aria-current]{margin-right:-7px;border-image:none;background:linear-gradient(90deg,#00000012,#0000 14%),var(--k)!important;box-shadow:0 5px 10px -4px #4a2b2b88,inset 0 1px 0 #ffffffaa!important}
+body.eve:not(.glow) #rail button{background:color-mix(in oklab,var(--k) 26%,#37324c)}body.eve:not(.glow) #rail [aria-current]{background:color-mix(in oklab,var(--k) 46%,#37324c)!important}}
+/* buttons and tabs feel like card */
+body:not(.glow) .tabs button{border-radius:10px 10px 3px 3px;box-shadow:0 2px 5px -3px #4a2b2b88,inset 0 1px 0 #fff}body:not(.glow) .tabs [aria-current]{box-shadow:0 4px 8px -4px #4a2b2bcc,inset 0 0 0 1.5px #ffffff55}
+body:not(.glow) .solid{border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff40,0 4px 8px -4px #4a2b2baa}
+body:not(.glow) .solid:active,body:not(.glow) .tabs button:active{transform:translateY(1px)}
+
+/* the collage */
+.pile{position:absolute;left:-52px;top:-34px;width:1400px;pointer-events:none}.spr{position:absolute;left:372px;top:318px;width:190px;rotate:38deg;pointer-events:none}
+#wday{left:428px;top:4px;right:0;height:150px;font-size:104px;rotate:-1.200deg;justify-items:start}#wday .cut{filter:drop-shadow(0 4px 4px #4a2b2b55)}
+#tile{left:6px;top:42px;width:430px;height:507px;rotate:-5deg;background:none}#tile:after{content:"";position:absolute;inset:0;background:url(pic/x-polar.webp) center/100% 100%}#tile span{position:absolute;left:10.500%;top:8.500%;width:79%;height:67%;overflow:hidden;background:#fff;display:block}#tile img{width:116%;max-width:none;margin:-3% -8%}#tile em{position:absolute;left:0;right:0;bottom:44px;z-index:1;font:46px/1 Brush,Hand;color:#4b3340}
+.clp{position:absolute;left:272px;top:-22px;width:62px;rotate:9deg;pointer-events:none;z-index:2}
+#say{left:462px;top:180px;width:520px;height:86px;background:url(pic/x-label.webp) center/100% 100%;rotate:-1.600deg;color:#fffdf8;font:600 35px/1 Fig,var(--san);letter-spacing:.055em;padding:0 30px 4px!important;text-shadow:0 0 5px #fff6,0 2px 1px #0008}
+#tkt{position:absolute;left:470px;top:300px;width:398px;height:180px;background:url(pic/x-ticket.webp) center/100% 100%;rotate:2.200deg;color:#6b3d12}#tkt b{position:absolute;left:44px;top:34px;width:96px;text-align:center;font:88px/1 F2}#tkt span{position:absolute;left:146px;top:46px;font:34px/1.1 F2}#tkt small{display:block;font:30px/1.2 Hand;opacity:.9}#tkt i{position:absolute;right:20px;top:54px;width:74px;text-align:center;font:normal 23px/1.15 Hand}
+#got{left:868px;top:156px;width:424px;height:366px;background:url(pic/x-stsheet.webp) center/100% 100%;border:0;box-shadow:none;rotate:2.600deg;padding:26px 24px}#got b{font:33px Brush,Hand}#got span{padding:2px 24px;gap:0 14px}#got img{width:116px;filter:drop-shadow(0 2px 2px #4a2b2b55)}#got .many img{width:84px}#got .many{padding:12px 4px;gap:16px 2px}#got em{font:29px/1.22 Hand;padding:34px 6px}
+.o1{width:158px;left:330px;top:450px}.stmp{position:absolute;left:700px;top:478px;width:158px;height:187px;background:url(pic/x-stamp.webp) center/100% 100%;rotate:-6deg;display:grid;place-items:center}.stmp .ob{position:static;width:112px}.stmp svg{position:absolute;left:-46px;top:16px;width:120px;fill:none;stroke:#3a3448;stroke-width:2.500;opacity:.5}
+.dood{position:absolute;inset:0;width:1300px;height:690px;fill:none;stroke:#4b3340;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.75}
+.eve .pile{filter:brightness(.72)}
+body:not(.glow) .hbs{border-image:url(pic/p-strip.webp) 84 fill/42px/22px stretch}body.eve:not(.glow) .hbs{border-image-source:url(pic/p-stripn.webp)}
+body:not(.glow) .remf{border-image:url(pic/p-strip.webp) 84 fill/28px/14px stretch;padding:4px 5px 4px 16px}body.eve:not(.glow) .remf{border-image-source:url(pic/p-stripn.webp)}
+#tkt b{font-size:70px;top:46px;left:36px}#tkt span{left:142px}
+body:not(.glow) .nt{border-radius:2px 2px 26px 2px;box-shadow:0 1px 0 #fff8 inset,0 12px 16px -12px #4a2b2bbb,0 2px 4px -1px #4a2b2b44;position:relative;overflow:visible}body:not(.glow) .nt:nth-child(3n+1){rotate:-1.100deg}body:not(.glow) .nt:nth-child(3n+2){rotate:.8deg}body:not(.glow) .nt:nth-child(3n){rotate:-.4deg}
+body:not(.glow) .nt:before{content:"";position:absolute;left:50%;top:-11px;width:78px;height:22px;margin-left:-39px;background:repeating-linear-gradient(90deg,#ffffff8c 0 7px,#ffffff4d 7px 14px),color-mix(in oklab,var(--c) 60%,#fff);opacity:.9;rotate:-2deg;box-shadow:0 1px 2px #4a2b2b33}
+/* a short screen: tighter top so the day still fits under the page tabs */
+@media(max-height:760px) and (min-width:900px){#body{gap:7px;padding-top:10px;padding-bottom:12px}#head{gap:5px 20px}.tabs button{height:33px}body:not(.glow) .ti{padding:4px 22px 5px 20px;margin-top:0}.ti p{font-size:14px;margin-top:0}}
+body:not(.glow) :is(.gui,.sty,#deck){border-image:var(--card) 110 fill/44px/16px stretch}body:not(.glow) .guis{gap:26px 28px;padding:8px 6px}body:not(.glow) .gui em{font-size:15.500px;line-height:1.18}body:not(.glow) .stys{gap:22px;padding:6px 4px}
+
+/* ---- 60, 30, 10. Sixty parts cream paper, thirty parts this month's colour, ten parts one bright colour, and the bright one is only on things you press or have chosen. ---- */
+body:not(.glow){--well:oklch(from var(--mk) .945 .022 h);--line:oklch(from var(--mk) .87 .03 h);--t0:oklch(from var(--mk) .85 .05 h);--t1:oklch(from var(--mk) .79 .06 h);--t2:oklch(from var(--mk) .89 .038 h);--t3:oklch(from var(--mk) .82 .055 h);--t4:oklch(from var(--mk) .75 .062 h);--acc:oklch(.49 .13 var(--h2));--kraft:var(--card);--yel:var(--card);--paper:oklch(.988 .008 85/.94)}
+body.eve:not(.glow){--well:oklch(from var(--mk) .345 .035 h);--line:oklch(from var(--mk) .44 .04 h);--t0:oklch(from var(--mk) .55 .06 h);--t1:oklch(from var(--mk) .5 .06 h);--t2:oklch(from var(--mk) .6 .055 h);--t3:oklch(from var(--mk) .52 .06 h);--t4:oklch(from var(--mk) .57 .06 h);--acc:oklch(.84 .1 var(--h2))}
+@media(min-width:900px){body:not(.glow) #rail button:nth-child(n){--k:oklch(from var(--mk) .87 .042 h)}body:not(.glow) #rail [aria-current]{--k:oklch(from var(--mk) .77 .075 h)!important}}
+body:not(.glow) .chip[aria-pressed=true]{background:var(--acc);color:var(--on)}
+body:not(.glow) .wk:not(.free){background:repeating-linear-gradient(-45deg,#0000 0 9px,oklch(from var(--mk) .6 .06 h/.1) 9px 18px),color-mix(in oklab,var(--t1) 30%,var(--paper))}
+body:not(.glow) .ti:before{filter:hue-rotate(calc((var(--h) - 355)*1deg))}
+body:not(.glow) .side:after{filter:hue-rotate(calc((var(--h) - 130)*1deg))}body:not(.glow) .day:after{filter:hue-rotate(calc((var(--h) - 250)*1deg))}

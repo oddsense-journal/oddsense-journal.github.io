@@ -1,0 +1,23 @@
+/* What every evening theme shares with the koi pond: warm lettering, calm one-colour glass, its own picture behind the pages, and one bright colour for the things you press. */
+@font-face{font-family:Shippori;src:url(fonts/shippori-mincho-latin-400-normal.woff2)}@font-face{font-family:Shippori;src:url(fonts/shippori-mincho-latin-600-normal.woff2);font-weight:600}
+.glow{--ser:Shippori,Batang,Georgia,serif;--ink:oklch(.965 .016 80);--soft:oklch(.86 .028 85);--paper:oklch(.28 .05 var(--h)/.9);--well:oklch(.95 .03 90/.1);--line:oklch(.95 .03 90/.17);--rim:oklch(.95 .035 88/.26);--acc:oklch(.88 .085 var(--h2));--on:oklch(.24 .06 var(--h));
+--satin:linear-gradient(180deg,oklch(.88 .088 var(--h2)),oklch(.79 .108 var(--h2)));--glass:linear-gradient(165deg,oklch(.37 .062 var(--h)/.8),oklch(.27 .054 var(--h)/.87) 70%);--sh:0 18px 34px -24px oklch(.12 .04 var(--h)/.95)}
+.glow :is(.sheet,.bare,.tl,.ov-in,.hbs,#deck,.gui,.sty){border-radius:16px}.glow .scn{border-radius:18px}
+.glow h2{font-weight:600;font-size:18.5px}.glow .ti h1{background:none;color:oklch(.97 .02 85);font-weight:600;letter-spacing:-.005em}.glow .amt{background:none;color:oklch(.95 .045 82);font-weight:600}
+.glow .solid{box-shadow:inset 0 1px 0 #ffffff77,0 8px 18px -12px #000a}.glow .solid:hover{filter:brightness(1.06)}.glow .tick[aria-pressed=true] i,.glow .done .tick i{box-shadow:0 0 0 3px oklch(.85 .1 var(--h2)/.22)}
+.glow .sct b{font-weight:600;color:#fffaf0;letter-spacing:-.01em}.glow .sct .ln{color:oklch(.93 .05 82)}.glow #intro h1 span{font-weight:600;letter-spacing:-.02em}
+/* the pond itself */
+.koi.glow{--ser:Shippori,Batang,Georgia,serif;--ink:oklch(.965 .018 85);--soft:oklch(.86 .03 95);--paper:oklch(.29 .045 var(--h)/.9);--well:oklch(.95 .03 95/.1);--line:oklch(.95 .03 95/.17);--acc:oklch(.86 .1 72);--on:#fff9ee;--rim:oklch(.95 .035 90/.26);
+--satin:linear-gradient(180deg,#dd5636,#c2402a);--glass:linear-gradient(165deg,oklch(.38 .055 var(--h)/.82),oklch(.28 .048 var(--h)/.88) 70%);--sh:0 18px 34px -24px oklch(.12 .04 var(--h)/.95);--t0:oklch(.72 .16 38);--t1:oklch(.78 .09 215);--t2:oklch(.86 .11 85);--t3:oklch(.8 .09 160);--t4:oklch(.78 .08 330);--w0:oklch(.84 .075 208);--w1:oklch(.73 .095 212)}
+.koi.glow{background:oklch(.24 .045 var(--h))}.koi.glow #sky{background:oklch(.24 .045 var(--h))}
+.koi :is(.sheet,.bare,.tl,.ov-in,.hbs,#deck,.gui,.sty){border-radius:16px}.koi .ov-in,.koi #deck{background:linear-gradient(165deg,oklch(.36 .055 var(--h)),oklch(.27 .048 var(--h)) 70%)}
+.koi h2{font-weight:600;font-size:18.5px}.koi .ti h1{background:none;color:oklch(.97 .02 88);font-weight:600;letter-spacing:-.005em}.koi .amt{background:none;color:oklch(.95 .05 82);font-weight:600}
+.koi .solid{box-shadow:inset 0 1px 0 #ffffff55,0 8px 18px -12px #7a1f10}.koi .solid:hover{filter:brightness(1.07)}
+.koi .tick[aria-pressed=true] i,.koi .done .tick i{box-shadow:0 0 0 3px #dd563633}
+.koi .hb[aria-pressed=true] .tk{background:linear-gradient(180deg,#fff8ea,#f6e3c3)!important;box-shadow:0 0 0 2px #dd5636,0 6px 16px -8px #000a!important}.koi .tk{border-radius:50%}.koi.glow .sty[aria-pressed=true]>i{background:#c2402a;color:#fff}
+.koi .bars button i{background:linear-gradient(oklch(.93 .06 85),oklch(.76 .13 55))}.koi .vs,.koi .oneline,.koi .prompt{font-family:Instr,Georgia,serif}
+.koi .stage{gap:12px}.pnd{background-position:center;background-size:cover}.pnd canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}.pnd .flt{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;pointer-events:none;animation:flt 17s ease-in-out infinite alternate}@keyframes flt{from{transform:translate(-5px,-3px) rotate(-.25deg)}to{transform:translate(6px,5px) rotate(.3deg)}}
+.koi .scn:after{inset:0 0 auto;height:46%;background:linear-gradient(oklch(.16 .04 var(--h)/.62),#0000)}.koi .scn{border-radius:18px}.koi .sct b{font-weight:600;color:#fffaf0;letter-spacing:-.01em}.koi .sct{pointer-events:none}.koi .sct .ln{pointer-events:auto}.koi .sct .ln{color:oklch(.93 .06 82)}.koi .blm{background:oklch(.24 .045 var(--h)/.72)}
+/* cover */
+.koi .gcv:after{inset:0;background:radial-gradient(ellipse 62% 52% at 50% 36%,oklch(.17 .04 var(--h)/.66),#0000)}.koi #intro h1 span{font-weight:600;letter-spacing:-.02em}.koi #intro h1 em{color:oklch(.92 .07 78)}.koi #start{border-radius:14px!important;box-shadow:inset 0 1px 0 #ffffff66,0 16px 34px -14px #000b}.koi #intro #start span{font-weight:600}.koi .gcv>:is(.g27,h1,.keep,.bday,#start){z-index:3}.koi .gcv>:is(.g27,h1,.keep,.bday){pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pnd .flt{animation:none}}

@@ -1,0 +1,55 @@
+// The second style, "Dreamscape": a night scene on Today where every habit is a flower, a glass you pour, a mountain for each goal, a dial for sleep.
+const GF = (() => {
+  const pet = (l, w, t = .5) => `M0,0C${w},${-l * (1 - t)} ${w * .9},${-l * .92} 0,${-l}C${-w * .9},${-l * .92} ${-w},${-l * (1 - t)} 0,0Z`;
+  const ring = (n, l, w, o = {}) => Array.from({ length: n }, (_, i) => `<path d="${pet(l, w, o.t)}" transform="rotate(${(o.a || 0) + (o.span ? o.span * (i / (n - 1) - .5) : i * 360 / n)})"/>`).join('');
+  const dots = (n, r, s) => Array.from({ length: n }, (_, i) => { const a = i * 6.283 / n; return `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${s}"/>`; }).join('');
+  const eye = (r, n = 9) => `<g class="ey"><circle r="${r}"/>${dots(n, r * 1.55, r * .19)}</g>`;
+  // Eight flowers, in the order of the habits. Each is drawn around 0,0 with the stem coming from below.
+  const HEAD = [
+    `<g transform="translate(0,26)">${ring(2, 62, 25, { span: 64, t: .45 })}${ring(2, 64, 22, { span: 28, t: .4 })}<path d="${pet(60, 20, .4)}"/></g>`,
+    ring(14, 46, 9, { t: .3 }) + eye(9),
+    ring(7, 45, 25, { t: .3 }) + ring(6, 33, 19, { a: 25, t: .3 }) + ring(5, 21, 13, { a: 10, t: .3 }) + `<path class="nf" d="M-6,3a7,7 0 1 1 9,4M0,0a3,3 0 1 1 3,-2"/>`,
+    ring(6, 50, 13, { a: 30, t: .5 }) + `<g class="ey">${Array.from({ length: 6 }, (_, i) => `<path class="nf" d="M0,0L0,-23" transform="rotate(${i * 60})"/><circle r="2.600" cy="-25" transform="rotate(${i * 60})"/>`).join('')}</g>`,
+    ring(8, 45, 18, { t: .28 }) + eye(8, 10),
+    [[-20, 14, -24], [18, 0, 20], [-12, -20, -16], [8, -38, 10]].map(([x, y, r]) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-3,-11C-14,-7 -12,9 -17,18Q-9,14 -6,20Q0,14 6,20Q9,14 17,18C12,9 14,-7 3,-11Z"/><path class="nf" d="M0,20v5"/></g>`).join(''),
+    ring(5, 48, 34, { t: .2 }) + ring(5, 32, 22, { a: 36, t: .2 }) + eye(7, 11),
+    `<g transform="translate(0,22)">${ring(4, 58, 17, { span: 150, t: .5 })}${ring(3, 62, 18, { span: 76, t: .5 })}<path d="${pet(56, 19, .5)}"/></g>`,
+  ];
+  const COL = [['#ff9fbe', '#ffe3ec'], ['#fff3f7', '#ffd9e6'], ['#ff8aa8', '#ffc4d2'], ['#c9b3ff', '#efe6ff'], ['#ffc2a6', '#fff0e2'], ['#a9baff', '#e4eaff'], ['#ffd58c', '#fff3d2'], ['#f3a8e6', '#ffe4fa']];
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${COL.map(([a, b], i) => `<radialGradient id="fg${i}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="52"><stop offset="0" stop-color="${a}" stop-opacity=".95"/><stop offset="1" stop-color="${b}" stop-opacity=".62"/></radialGradient>`).join('')}</defs></svg>`;
+  const flower = (i, on, nw) => { const k = i % 8, b = [6, -7, 4, -5, 8, -4, 5, -8][k], leaf = `<path d="M60,176c-6,-22 -26,-28 -40,-26c4,18 20,28 40,26zM61,150c5,-18 21,-25 34,-24c-3,16 -16,26 -34,24z"/>`; return `<svg class="gfl ${on ? 'on' : ''} ${nw ? 'nw' : ''}" viewBox="0 0 120 240" style="--fc:${COL[k][0]};--fe:${COL[k][1]}" aria-hidden="true"><g class="st0"><path class="sm" d="M60,242C${60 + b},190 ${60 - b * 1.500},140 60,${k === 5 ? 34 : 70}"/><g class="lf">${leaf}</g><g transform="translate(60,64)"><g class="bd"><path d="${pet(30, 11)}"/><path d="M-8,-2C-10,-14 -4,-18 0,-20C4,-18 10,-14 8,-2Z"/></g><g class="hd" style="fill:url(#fg${k})">${HEAD[k]}</g></g></g></svg>`; };
+  return { flower, defs, COL };
+})();
+const Glow = (() => {
+  let shown = '', had = new Set(), line = -1;
+  // Today's picture: this month's night, and one flower for every habit.
+  const garden = s => {
+    const l = habits().slice(0, 10), on = l.filter(t => tv(t, s)), same = shown === s, now = new Set(on.map(t => t.k)), nw = k => same && now.has(k) && !had.has(k);
+    if (!same) line = ((gap('2027-01-01', s) + 60) % LINES.length + LINES.length) % LINES.length;
+    const h = `<div class="scn" data-s="${themeOf(S.m)}" style="background-image:url(glow/sc-${themeOf(S.m)}.webp)">${GF.defs}${Amb.canvas('amb')}<div class="sct"><b>${fmt(s, { weekday: 'long' })}</b>${btn('line', '', LINES[line], 'ln', 'aria-label="Another little line"')}</div><p class="blm">${Things.words(themeOf(S.m), on.length, l.length)}</p><div class="grd ${Things.floats(themeOf(S.m)) ? 'flo' : ''}" style="--n:${l.length}">${l.map((t, i) => `<button type="button" tabindex="-1" aria-hidden="true" data-act="habit" data-a="${t.k}" data-tip="${esc(t.t)}" aria-label="${esc(t.t)}" style="--i:${i};--d:${Things.low(themeOf(S.m), i)}%">${Things.draw(themeOf(S.m), i, tv(t, s), nw(t.k))}</button>`).join('')}</div></div>`;
+    shown = s; had = now; return h;
+  };
+  /* water: drawn here, moved by water.js */
+  const G = 'M60,214H320L298,570Q296,592 274,592H106Q84,592 82,570Z', JG = 'M438,348H574Q566,392 590,434Q606,466 604,520Q602,592 560,592H452Q410,592 408,520Q406,466 422,434Q440,396 430,370L404,346Z';
+  const wave = 'M-260,0q32,-13 65,0t65,0t65,0t65,0t65,0t65,0t65,0t65,0t65,0V420H-260Z', jwave = 'M120,470q16,-7 32,0t33,0t32,0t33,0t32,0t33,0t32,0t33,0t32,0t33,0t32,0t33,0t32,0t33,0t32,0t33,0V900H120Z';
+  const glass = (p, c, big) => {
+    const y = p ? 588 - p * 336 : 640; return `<svg class="gsv" viewBox="${big ? '0 90 640 530' : '50 204 280 398'}" aria-hidden="true"><defs><clipPath id="${c}"><path d="${G}"/></clipPath>${big ? `<clipPath id="${c}j"><path d="${JG}"/></clipPath><radialGradient id="${c}h"><stop offset=".25" stop-color="var(--w0)" stop-opacity=".5"/><stop offset="1" stop-color="var(--w0)" stop-opacity="0"/></radialGradient>` : ''}<linearGradient id="${c}w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${big ? 380 : 360}"><stop offset="0" stop-color="var(--w0)"/><stop offset="1" stop-color="var(--w1)"/></linearGradient><linearGradient id="${c}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient></defs>
+    ${big ? `<ellipse class="halo" cx="190" cy="400" rx="270" ry="290" fill="url(#${c}h)"/><ellipse class="tbl" cx="320" cy="598" rx="300" ry="16"/>` : ''}<g clip-path="url(#${c})"><path d="${G}" fill="#ffffff12"/><g class="lvl" transform="translate(0,${y})"><path class="wv b" d="${wave}" fill="var(--w0)" opacity=".5"${big ? '' : ' transform="translate(30,-7)"'}/><path class="wv a" d="${wave}" fill="url(#${c}w)"/></g>${big ? Array.from({ length: 7 }, (_, i) => `<circle class="bb" cx="${110 + i * 27}" cy="${576 - i * 17 % 40}" r="${3 + i % 3 * 2}"/>`).join('') : ''}</g>${big ? '<path class="strm" stroke="var(--w0)" stroke-width="12" fill="none" stroke-linecap="round"/>' : ''}
+    <path d="${G}" fill="url(#${c}g)" stroke="#fff" stroke-opacity=".75" stroke-width="${big ? 4 : 9}" stroke-linejoin="round"/>${big ? `<path d="M88,250L104,540" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+    <g class="jug"><path d="${JG}" fill="#ffffff14"/><g clip-path="url(#${c}j)"><g class="jw"><path d="${jwave}" fill="var(--w0)" opacity=".85"/></g></g><path d="${JG}" fill="url(#${c}g)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linejoin="round"/><path d="M582,380C640,376 646,470 600,486" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="10" stroke-linecap="round"/></g>` : ''}</svg>`;
+  };
+  /* a goal is a mountain: every small step is a light on the path */
+  const mountain = (g, st) => {
+    const n = st.length, dn = g.d ? n : st.filter(x => x.d).length, P = [[70, 268], [210, 226], [130, 196], [262, 166], [206, 138], [318, 112], [286, 86], [340, 52]], seg = P.slice(1).map((b, i) => Math.hypot(b[0] - P[i][0], b[1] - P[i][1])), tot = seg.reduce((a, b) => a + b, 0), at = q => { let d = q * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const t = Math.min(1, d / seg[i]); return [P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t]; } d -= seg[i]; } }, D0 = 'M' + P.map(p => p.join(',')).join('L'), prog = g.d ? 1 : n ? dn / n : 0, [mx, my] = at(prog);
+    return `<svg class="mtn ${g.d ? 'top' : ''}" viewBox="0 0 640 290" role="img" aria-label="${g.d ? 'You reached the top' : `${dn} of ${n} steps up the mountain`}"><path class="m3" d="M0,290L0,214L90,150L170,214L250,176L340,240L440,150L520,206L640,120V290Z"/><path class="m2" d="M30,290L340,46L610,290Z"/><path class="m1" d="M340,46L610,290H380L356,220L386,168L350,120Z"/><path class="sn" d="M340,46L390,92L366,90L352,108L334,88L312,102L296,82Z"/><path class="pt0" d="${D0}"/><path class="pt1" d="${D0}" pathLength="1" stroke-dasharray="${prog} 2"/>${st.map((x, i) => { const [a, b] = at((i + 1) / n); return `<circle class="${x.d || g.d ? 'on' : ''}" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${n > 14 ? 3.500 : 5.500}"/>`; }).join('')}<g class="flg"><path d="M340,52V10"/><path class="fg" d="M340,10L378,20L340,32Z"/></g>${g.d ? '' : `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)})"><circle class="me" r="9"/></g>`}</svg>`;
+  };
+  /* sleep: tap a dot on the arc */
+  const dial = (t, s) => {
+    const v = +tv(t, s) || 0, k = 'd_' + s, f = vf(t), H = Array.from({ length: 19 }, (_, i) => 3 + i * .5), at = (h, r) => { const a = Math.PI * (1 - (h - 3) / 9); return [150 + Math.cos(a) * r, 142 - Math.sin(a) * r]; }, w = !v ? 'Tap how long you slept' : v < 5 ? 'Poor' : v < 6.5 ? 'Fair' : v < 7.5 ? 'Good' : v <= 9.5 ? 'Great' : 'A long one', near = Math.max(3, Math.min(12, Math.round(v * 2) / 2)), [mx, my] = at(near, 116);
+    return `<div class="dial"><svg viewBox="0 0 300 156" aria-label="Sleep: ${v || 'not logged'}" role="group">${H.map(h => { const [x, y] = at(h, 116); return `<g data-act="setv" data-a="${k}|${f}|${v === h ? '' : h}" data-tip="${trim(h)} hours" role="button" aria-label="${trim(h)} hours of sleep"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="transparent"/><circle class="dt ${v && h <= v ? 'on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${h % 1 ? 3 : 5}"/></g>`; }).join('')}${v ? `<g class="mn1" transform="translate(${mx.toFixed(1)},${my.toFixed(1)})"><circle r="13"/><path d="M3,-7a7.500,7.500 0 1 0 5,10a6,6 0 0 1 -5,-10z"/></g>` : ''}<text class="dv" x="150" y="112">${v ? trim(v) : '?'}</text><text class="dw1" x="150" y="140">${w}</text></svg></div>`;
+  };
+  const next = () => { line = (line + 1) % LINES.length; };
+  /* the cover */
+  const cover = () => { const t = themeOf(S.m); return `<div class="gcv" style="background-image:url(glow/sc-${t}.webp)">${GF.defs}${Amb.canvas('amb0')}<h1 style="--len:${Math.max(1, owner().length / 12)}"><em>${esc(owner())}</em><span>Journal</span></h1>${Stage.lockUp()}<p class="keep">${Stage.hello()}<small>Keep out. This one is mine.</small></p><div class="gcf ${Things.floats(t) ? 'flo' : ''}">${Array.from({ length: 6 }, (_, i) => `<i style="--i:${i};--d:${Things.low(t, [0, 1, 2, 2, 1, 0][i])}%">${Things.draw(t, [0, 1, 2, 6, 4, 7][i], 1, 1)}</i>`).join('')}</div></div>`; };
+  return { garden, glass, mountain, dial, next, cover };
+})();

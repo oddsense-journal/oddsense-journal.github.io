@@ -1,0 +1,21 @@
+// The habit picture: a painting cut into one jigsaw piece for every day of the month. Tick a day and its piece turns over.
+const Puzzle = (() => {
+  const ALL = [...Object.keys(GLOWS).filter(k => k !== 'pond').map(k => ['g-' + k, GLOWS[k].n, `glow/sc-${k}.webp`]), ...POND_ORDER.map(k => ['k-' + k, PONDS[k].n, `koi/w-${k}.webp`, `koi/f-${k}.webp`])];
+  const rnd = i => ((Math.sin(i * 127.1 + 3.7) * 43758.5) % 1 + 1) % 1, W = 960, H = 580;
+  const of = (t, m) => ALL.find(a => a[0] === t.pic) || (l => ALL[(l * 11 + (+m.slice(0, 4) * 12 + +m.slice(5)) * 7) % ALL.length])(Math.max(0, trackers().filter(x => x.ty === 'yes').findIndex(x => x.k === t.k)));
+  // A knob on an edge from a to b: a list of points, bulging to one side.
+  const edge = (a, b, s, seed, bow) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy * s, ny = ux * s, o = [], c = L / 2 + (rnd(seed) - .5) * L * .1, R = 15.5, P = (u, v) => o.push([a[0] + ux * u + nx * v, a[1] + uy * u + ny * v]); for (let i = 1; i < 7; i++) P((c - R * .62) * i / 7, bow * Math.sin(Math.PI * i / 14)); P(c - R * .55, bow); P(c - R * .5, bow + R * .35); for (let i = 0; i <= 14; i++) { const q = Math.PI * (1.22 - i / 14 * 1.44); P(c + Math.cos(q) * R, bow + R * 1.15 + Math.sin(q) * R * .92); } P(c + R * .5, bow + R * .35); P(c + R * .55, bow); for (let i = 1; i < 7; i++) P(c + R * .62 + (L - c - R * .62) * i / 7, bow * Math.sin(Math.PI * (.5 + i / 14))); return o; };
+  const C = {};
+  function cut(n) {
+    if (C[n]) return C[n]; const rows = 5, per = Array.from({ length: rows }, (_, r) => Math.floor(n / rows) + (r < n % rows ? 1 : 0)).sort((a, b) => a - b), h = H / rows, xs = per.map((c, r) => Array.from({ length: c + 1 }, (_, i) => i === 0 ? 0 : i === c ? W : W / c * i + (rnd(r * 9 + i) - .5) * 20)), out = [];
+    // the lines between two rows: corners from both rows, and a knob in every stretch that is long enough
+    const lines = Array.from({ length: rows - 1 }, (_, r) => { const x = [...new Set([...xs[r], ...xs[r + 1]])].sort((a, b) => a - b), y = h * (r + 1), pts = [[0, y]]; for (let i = 1; i < x.length; i++) { if (x[i] - x[i - 1] > 62) pts.push(...edge([x[i - 1], y], [x[i], y], rnd(r * 31 + i) > .5 ? 1 : -1, r * 7 + i, 2)); pts.push([x[i], y]); } return pts; });
+    const slice = (l, a, b) => { const i = l.findIndex(p => p[0] === a), j = l.findIndex(p => p[0] === b); return l.slice(i, j + 1); };
+    const ups = xs.map((x, r) => x.map((v, i) => i === 0 || i === x.length - 1 ? [[v, r * h], [v, (r + 1) * h]] : [[v, r * h], ...edge([v, r * h], [v, (r + 1) * h], rnd(r * 17 + i * 5) > .5 ? 1 : -1, r * 13 + i, 2), [v, (r + 1) * h]]));
+    per.forEach((c, r) => { for (let i = 0; i < c; i++) { const a = xs[r][i], b = xs[r][i + 1], top = r ? slice(lines[r - 1], a, b) : [[a, 0], [b, 0]], bot = r < rows - 1 ? slice(lines[r], a, b) : [[a, H], [b, H]], p = [...top, ...ups[r][i + 1].slice(1), ...[...bot].reverse().slice(1), ...[...ups[r][i]].reverse().slice(1, -1)]; out.push({ d: 'M' + p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L') + 'Z', x: (a + b) / 2, y: h * (r + .5) }); } });
+    return C[n] = out;
+  }
+  const draw = (t, m, anim) => { const n = days(m), P = cut(n), [, name, src, top] = of(t, m), full = monthDays(m).every(s => tv(t, s)); return `<svg class="pzl ${full ? 'full' : ''}" viewBox="-6 -6 ${W + 12} ${H + 12}" role="group" aria-label="${esc(t.t)}, ${MN[+m.slice(5) - 1]}, ${name}"><g class="pzi"><image href="${src}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>${top ? `<image href="${top}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>` : ''}</g>${P.map((c, i) => { const s = m + '-' + pad(i + 1), on = !!tv(t, s); return `<g class="pz ${on ? 'on' : ''} ${anim === i ? 'nw' : ''} ${s === today() ? 'now' : ''}" data-act="cell" data-a="${t.k}|${s}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${long(s)}"><path d="${c.d}"/><text x="${c.x.toFixed(0)}" y="${(c.y + 8).toFixed(0)}">${i + 1}</text></g>`; }).join('')}</svg>`; };
+  return { draw, of, ALL };
+})();
+const PICS = () => [['', 'A new painting each month'], ...Puzzle.ALL.map(a => [a[0], a[1]]), ...Object.entries(PIX).map(([k, v]) => [k, 'Drawing: ' + v.n.toLowerCase()])];
