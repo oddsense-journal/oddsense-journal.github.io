@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>My Journal by Odd Sense</title>
+<meta name="claude:search" content="Website for My Journal by Odd Sense, a free private journal for Windows. Click the lock to open the cut-paper cover, type about your week, pull the sun down to turn the journal to night, pick from twelve month cards, and plant stickers on the hills.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, private journal for Windows. Cut paper, trackers and twelve themes, all kept on your own computer.">
+<meta property="og:title" content="My Journal by Odd Sense"><meta property="og:description" content="A free, private journal that shapes itself around your days."><meta property="og:type" content="website"><meta property="og:image" content="https://oddsense-journal.github.io/4-today.jpg">
+<link rel="icon" href="icon-256.png"><link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><a class="logo" href="#cover"><img src="icon-256.png" width="38" height="38" alt=""><b>My Journal</b></a><a class="hide" href="#tell">How it works</a><a class="hide" href="#year">The year</a><a class="hide" href="#privacy">Privacy</a><a class="btn s" href="#download">Download</a></nav>
+<main>
+<section id="cover"><div class="stage check">
+  <div class="screen" id="scr"><img src="pg-today.webp" width="1536" height="864" alt="The Today page: a collage for the day, the top three things to do, habits, mood and a timeline"><div id="hot"></div></div>
+  <div class="cap" id="cap"><span class="tip"><span class="ck">Click</span> any page name in the journal</span><span class="turn"><button type="button" id="prev" aria-label="Page before">Back</button><select id="pick" aria-label="Choose a page"></select><button type="button" id="nxt" aria-label="Next page">Next</button></span><button type="button" id="shut">Close the cover</button></div>
+  <div class="half" id="h1"><div class="page"><div class="ink">
+    <h1 aria-label="My Journal"><span class="row sm" id="w1"></span><span class="row" id="w2"></span></h1>
+    <p class="hand">A journal that shapes itself around your days</p>
+    <span class="hold"></span>
+    <p class="hand say"><span class="ck">Click</span> the lock to open it</p>
+  </div></div></div>
+  <button id="lock" type="button" aria-label="Open the journal"><img class="l0" src="lock0.webp" alt="" draggable="false"><img class="l1" src="lock1.webp" alt="" draggable="false"></button>
+  <div id="cuts" aria-hidden="true"></div>
+</div></section>
+
+<section id="tell" class="paper"><div class="wrap two">
+  <div class="in"><h2>Say it once. It sets itself up.</h2><p>Write about your week the way you would tell a friend. Watch the page fill in, then change the words to your own.</p>
+  <label for="who" class="hand">My name</label><input id="who" maxlength="9" autocomplete="off" spellcheck="false" placeholder="Type your name">
+  <label for="say" class="hand">My week</label><div class="pad"><div id="hl" aria-hidden="true"></div><textarea id="say" rows="4" maxlength="150" spellcheck="false"></textarea></div>
+  <div class="chips" id="eg"></div><p class="tiny">This is a small taste. The real one understands much more, on your own computer, and lets you fix anything it gets wrong.</p></div>
+  <div class="sheet in"><h3 id="hey"></h3><div class="week" id="week"></div><p class="hand" id="done" aria-live="polite"></p><div class="habs" id="habs"></div></div>
+</div></section>
+
+<section id="dusk"><div class="stage sky">
+  <div class="stars" id="st" aria-hidden="true"></div>
+  <button class="orb" id="moon" type="button" aria-label="Bring back the day"><img src="moonface.webp" alt=""></button>
+  <button class="orb" id="sun" type="button" aria-label="Bring the night"><i></i><img src="sunface.webp" alt="" draggable="false"></button>
+  <div class="dh"><h2 id="dt" aria-live="polite">Pull the sun down</h2></div>
+  <div class="screen wipe"><img src="4-today.jpg" width="1536" height="864" alt="The Today page in daylight, in the Scrapbook look"><img id="night" src="8-dreamscape.jpg" width="1536" height="864" alt="The same page at night, in the Dreamscape look: a glowing tree under a full moon"></div>
+  <div class="hill b"></div><div class="hill c"></div><p class="hand" id="dp"></p>
+</div></section>
+
+<section id="play" class="check"><div class="wrap"><h2 class="in">Small things feel good here</h2><div class="three">
+  <div class="sheet in"><h3>Pour a glass</h3><button class="glass" id="glass" aria-label="Pour a glass of water"><span class="wt"><img id="fill" src="waterfill.webp" alt=""></span><img class="rim" src="glassrim.webp" alt=""></button><p class="count" id="wc" aria-live="polite"></p><button class="lnk" id="back">Take one back</button></div>
+  <div class="sheet in"><h3>Light a star</h3><div class="sky2" id="stars"></div><p class="count" id="sc" aria-live="polite"></p><p class="tiny">One for every night you slept on time.</p></div>
+  <div class="sheet in"><h3>Move the stickers</h3><div class="desk" id="desk"></div><p class="tiny">Drag them anywhere. In the journal you can add your own pictures too.</p></div>
+</div></div></section>
+
+<section id="year" class="paper"><div class="table">
+  <h2>Pick a month. Each has two looks.</h2>
+  <div class="mos" id="mos" role="group" aria-label="Months"></div>
+  <div class="row mn" id="mn" aria-live="polite"></div>
+  <div class="deck" id="deck"></div>
+</div></section>
+
+<section class="paper hab"><div class="wrap two"><div class="in"><h2>Every habit gets its own picture</h2><p>Read, and the shelf fills. Sleep on time, and a star lights up. Walk, and the footprints cross the page.</p></div>
+<img class="shot in" src="7-habits.jpg" width="1536" height="864" loading="lazy" alt="The habits page, where a bookshelf fills, stars light up and footprints cross the page"></div></section>
+
+<section id="privacy" class="deep"><div class="wrap"><h2 class="in">Keep out. This one is yours.</h2><div class="three">
+  <div class="in"><h3>Nothing is sent</h3><p>There is no account, no tracking and no server. The app blocks its own access to the internet, so we cannot read what you write.</p></div>
+  <div class="in"><h3>You hold the copies</h3><p>The journal saves a copy each day you use it. The app encrypts your words on your computer, and you can set a password to open it.</p></div>
+  <div class="in"><h3>If you write to us</h3><p>We use your message only to answer you, and delete it if you ask. In the browser trial, your test words stay in your browser.</p></div>
+</div></div></section>
+
+<section id="hello" class="check"><div class="wrap"><div class="sheet letter in"><img src="catmusic.webp" alt="" width="150" height="150"><h2>Hello, I'm Rayne</h2><p>I'm a motion graphic artist, and Odd Sense is just me. I wanted a journal that felt like my own and could not find one, so I made it.</p><p>This is the first version. Tell me what you like and what annoys you. I read every message and reply within two days.</p><a class="btn" href="https://www.instagram.com/oddsense_journal/">Message @oddsense_journal</a></div></div></section>
+
+<section id="download" class="paper"><div class="wrap two"><div class="in"><h2>Get it for Windows</h2><p>It is free, with no account and no ads. It needs Windows 10 or 11 and about 400 MB of space.</p>
+  <p class="hand" id="get">The download opens on 1 January 2027.</p><a class="btn" href="try/">Try it in the browser</a>
+  <p class="tiny" id="ver">By installing it you agree to the <a href="terms.html">terms</a>. Read the <a href="privacy.html">privacy policy</a>.</p>
+  <p class="tiny"><b>Already have it?</b> Download the newest version and open it. It goes over the old one and keeps your words. Save a copy first, to be safe.</p>
+  <p class="tiny"><b>On your phone?</b> The journal needs a computer, so save this page for later.</p></div>
+  <div class="in"><h2 class="h">See a blue box? Don't worry.</h2><p>Windows shows it for apps from new makers it doesn't know yet. The Microsoft Store version is on its way, and that one won't need this. Practise here:</p>
+  <div class="box" id="box"><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><button type="button" id="more">More info</button><p id="info" hidden>App: My-Journal-Setup.exe<br>Publisher: Unknown publisher</p><div><button type="button" id="any" hidden>Run anyway</button><span>Don't run</span></div></div>
+  <ol id="steps"><li>Click <b>More info</b>.</li><li>Check that the app is <b>My-Journal-Setup.exe</b>.</li><li>Click <b>Run anyway</b>.</li></ol><p class="hand" id="yay" aria-live="polite"></p>
+  <details><summary>Other things you may see</summary><p><b>Your browser says the file isn't often downloaded.</b> Open the three dots next to the file and choose Keep.</p><p><b>There is no "Run anyway".</b> Some Windows 11 computers block every app they don't know. Please leave that setting on and wait for the Microsoft Store version.</p><p><b>Only do this for the file from this page.</b> If someone sends you the file another way, delete it. </p></details></div></div></section>
+
+<section id="try">
+  <img class="fly" id="bal" src="balloon.webp" alt=""><img class="fly cl1" src="cloud.webp" alt=""><img class="fly cl2" src="cloud.webp" alt=""><img class="fly cl3" src="rainbow.webp" alt="">
+  <div class="go"><h2 aria-label="Open yours"><span class="row" id="e1"></span><span class="row" id="e2"></span></h2>
+  <p>Download it for Windows, or try the whole journal in your computer's browser first. The trial is only for trying, so save your real entries for the app.</p>
+  <p class="pairb"><a class="btn" href="#download">Download</a><a class="btn alt" href="try/">Try it in the browser</a></p></div>
+  <div class="land" id="land"><div class="hill a"></div><div class="crew" id="crew" aria-hidden="true"></div><div class="hill b"></div><div class="hill c"></div>
+  <footer><button type="button" id="grow"><span class="ck">Click</span> the hills to plant something</button><p>My Journal by Odd Sense <a href="https://www.instagram.com/oddsense_journal/">Instagram</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms and credits</a></p></footer></div>
+</section>
+</main><script src="pages.js"></script><script src="page.js"></script></body></html>
